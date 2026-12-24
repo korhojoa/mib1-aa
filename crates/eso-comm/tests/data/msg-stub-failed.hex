@@ -1,0 +1,6 @@
+# case: msg-stub-failed
+# origin: vendor-produced (bytes written by vendor classes), decoded again by the vendor receiver
+# what: STUB_FAILED proxy 1, error 8
+# vendor-decoded: STUB_FAILED proxyID=1 errorCode=8
+# bytes: 8
+00 00 00 04 0b 00 01 08

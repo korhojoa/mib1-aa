@@ -1,0 +1,7 @@
+# case: note-keypanel-updatekey
+# origin: vendor-framed + vendor-accepted (method id and argument list chosen by hand from the spec, serialized and framed by vendor classes, decoded by the vendor reply service)
+# what: DSIKeyPanelReply method 21 updateKey(keyboardID 1, keyID 78 MENU, keyState 1 PRESSED, validFlag 1)
+# vendor-decoded: CALL_METHOD stub=0 method=21 -> updateKey(1, 78, 1, 1)
+# bytes: 25
+00 00 00 15 06 00 00 00 15 00 00 00 01 00 00 00
+4e 00 00 00 01 00 00 00 01

@@ -1,0 +1,7 @@
+# case: call-displaymanagement-setopacity
+# origin: vendor-produced (bytes written by vendor classes) through the vendor's generated proxy class
+# what: DSIDisplayManagement.setOpacity(56, 0, 255) to stub 3
+# vendor-decoded: CALL_METHOD stubID=3 methodID=21 args=00 00 00 38 00 00 00 00 00 00 00 ff
+# bytes: 21
+00 00 00 11 06 00 03 00 15 00 00 00 38 00 00 00
+00 00 00 00 ff

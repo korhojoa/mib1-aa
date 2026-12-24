@@ -1,0 +1,8 @@
+# case: note-keypanel-updategesture-release
+# origin: vendor-framed + vendor-accepted (method id and argument list chosen by hand from the spec, serialized and framed by vendor classes, decoded by the vendor reply service)
+# what: DSIKeyPanelReply method 20 updateGesture(13, gestureId 3 RELEASE, 400, 240, 0, 0, 0, 1)
+# vendor-decoded: CALL_METHOD stub=0 method=20 -> updateGesture(13, 3, 400, 240, 0, 0, 0, 1)
+# bytes: 41
+00 00 00 25 06 00 00 00 14 00 00 00 0d 00 00 00
+03 00 00 01 90 00 00 00 f0 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 01

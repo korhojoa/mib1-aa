@@ -1,0 +1,6 @@
+# case: msg-set-feature
+# origin: vendor-produced (bytes written by vendor classes), decoded again by the vendor receiver
+# what: SET_FEATURE 1
+# vendor-decoded: SET_FEATURE value=1
+# bytes: 6
+00 00 00 02 02 01

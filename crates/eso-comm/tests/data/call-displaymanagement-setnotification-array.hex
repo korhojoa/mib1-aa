@@ -1,0 +1,7 @@
+# case: call-displaymanagement-setnotification-array
+# origin: vendor-produced (bytes written by vendor classes) through the vendor's generated proxy class
+# what: DSIDisplayManagement.setNotification({1}) to stub 3
+# vendor-decoded: CALL_METHOD stubID=3 methodID=19 args=00 00 00 00 01 00 00 00 01
+# bytes: 18
+00 00 00 0e 06 00 03 00 13 00 00 00 00 01 00 00
+00 01

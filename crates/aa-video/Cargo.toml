@@ -1,0 +1,13 @@
+[package]
+name = "aa-video"
+version = "0.1.1"
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "What every video path of the receiver shares: the decoded-picture type, the decoder and picture-output interfaces, the decoding media sink, and the sink that falls back from a hardware decoder to a software one."
+
+[dependencies]
+aa-session = { path = "../aa-session" }
+
+[lints]
+workspace = true

@@ -1,0 +1,26 @@
+# lsd-extender block begin (MHIG)
+# Optional, removable bootclasspath override. With no readable JAR on the SD
+# card, and in software update mode, the launch is stock. mcd, which mounts the
+# SD cards, is started after this script is already running, so give the mount
+# a bounded wait before giving up. Feature selection and configuration live on
+# the card (lsd-extender.conf, read by the jar itself), so this block never
+# needs to change for them. The -D line names the class the HMI's MIBMain
+# loads at start (extendedStartupSPI.class); it starts lsd-extender, which
+# replaces no stock class to do so.
+LSD_EXTENDER_BOOTSTRAP=4
+LSD_EXTENDER_JAR=/fs/sda0/lsd-extender/lsd-extender.jar
+if [[ ${RUN_MODE} = "swdl" ]]; then
+    info "lsd-extender bootstrap v$LSD_EXTENDER_BOOTSTRAP: software update mode, stock boot"
+else
+    if [ ! -r "$LSD_EXTENDER_JAR" ]; then
+        waitfor "$LSD_EXTENDER_JAR" 5
+    fi
+    if [ -r "$LSD_EXTENDER_JAR" ]; then
+        info "lsd-extender bootstrap v$LSD_EXTENDER_BOOTSTRAP: loading $LSD_EXTENDER_JAR"
+        BOOTCLASSPATH="$BOOTCLASSPATH -Xbootclasspath/p:$LSD_EXTENDER_JAR"
+        VMOPTIONS="$VMOPTIONS -DextendedStartupSPI.class=org.korho.lsdextender.boot.StartupHook"
+    else
+        info "lsd-extender bootstrap v$LSD_EXTENDER_BOOTSTRAP: no JAR at $LSD_EXTENDER_JAR, stock boot"
+    fi
+fi
+# lsd-extender block end

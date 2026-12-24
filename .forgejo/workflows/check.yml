@@ -1,0 +1,32 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+name: Build and test MHIG receiver
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+jobs:
+  receiver:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    container:
+      image: ghcr.io/korhojoa/qnx650-compiler@sha256:85f95b995d4b5dc2c323a6842c29b5c08652f34cc2288f6cc745534f5b2ecc7a
+    steps:
+      - name: Get source
+        env:
+          REPOSITORY_URL: ${{ github.server_url }}/${{ github.repository }}.git
+          COMMIT_SHA: ${{ github.sha }}
+        run: |
+          set -eu
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          git init .
+          git fetch --no-tags --depth=1 "$REPOSITORY_URL" "$COMMIT_SHA"
+          git checkout --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "$COMMIT_SHA"
+      - name: Get source dependencies
+        env:
+          SOURCE_URL: ${{ github.server_url }}/${{ github.repository_owner }}
+        run: bash scripts/prepare-ci-deps.sh
+      - name: Build and test on the host
+        run: bash scripts/check-ci.sh
+      - name: Build the ARM receiver and MHIG ZIP
+        run: bash scripts/build-ci-release.sh

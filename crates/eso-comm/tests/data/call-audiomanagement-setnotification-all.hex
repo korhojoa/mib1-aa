@@ -1,0 +1,6 @@
+# case: call-audiomanagement-setnotification-all
+# origin: vendor-produced (bytes written by vendor classes) through the vendor's generated proxy class
+# what: DSIAudioManagement.setNotification() to stub 6
+# vendor-decoded: CALL_METHOD stubID=6 methodID=14 args=(none)
+# bytes: 9
+00 00 00 05 06 00 06 00 0e

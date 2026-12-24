@@ -1,0 +1,6 @@
+# case: ser-string-ascii
+# origin: vendor-produced (bytes written by vendor classes), round trip through the vendor deserializer
+# what: putString("Hello")
+# vendor-decoded: "Hello"
+# bytes: 8
+00 00 05 48 65 6c 6c 6f

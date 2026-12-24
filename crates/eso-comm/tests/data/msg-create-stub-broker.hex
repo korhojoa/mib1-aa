@@ -1,0 +1,7 @@
+# case: msg-create-stub-broker
+# origin: vendor-produced (bytes written by vendor classes), decoded again by the vendor receiver
+# what: CREATE_STUB agent 503, proxy 0, comm.broker.Broker handle 0
+# vendor-decoded: CREATE STUB agentID=503 proxyID=0 instance=[8d4f7cec-be0c-49b7-b1b6-1e3e4c26b847:0x0:00000000-0000-0000-0000-000000000000]
+# bytes: 29
+00 00 00 19 03 01 f7 00 00 8d 4f 7c ec be 0c 49
+b7 b1 b6 1e 3e 4c 26 b8 47 00 00 00 00

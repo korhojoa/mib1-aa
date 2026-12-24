@@ -1,0 +1,28 @@
+# Agent 503 attaches to a stand-in for broker 100. In-memory link, vendor PacketTransport,
+# vendor ProtocolHandler on both ends. The handshake (first four frames) is run by the vendor
+# code itself. The later frames are sent with the vendor handlers in the order of section 3.2
+# of docs/MHIG-COMM-PROTOCOL.md; the stand-in is NOT the unit's native broker.
+# Line format: <time since start> us  <from>-><to>  <one whole frame, hex, with its 4-byte length>
+    3366 us  503->100  00 00 00 06 00 05 01 f7 00 00
+    9017 us  100->503  00 00 00 06 01 00 64 01 00 01
+    9181 us  503->100  00 00 00 02 02 01
+    9262 us  100->503  00 00 00 2b 09 00 64 8d 4f 7c ec be 0c 49 b7 b1 b6 1e 3e 4c 26 b8 47 00 00 00 00 89 35 d1 9b 31 3a 5d 23 bf 1f 64 bc 86 9a d5 a7 01 f7 00 00
+# handshake done by vendor ProtocolHandler on both sides: agent 503 now has agentID=503 epoch=0 brokerInstance=[8d4f7cec-be0c-49b7-b1b6-1e3e4c26b847:0x0:8935d19b-313a-5d23-bf1f-64bc869ad5a7]; peer epoch seen by 503=1
+    9630 us  503->100  00 00 00 19 03 01 f7 00 00 8d 4f 7c ec be 0c 49 b7 b1 b6 1e 3e 4c 26 b8 47 00 00 00 00
+#   100 decoded: CREATE_STUB agentID=503 proxyID=0 instance=[8d4f7cec-be0c-49b7-b1b6-1e3e4c26b847:0x0:00000000-0000-0000-0000-000000000000]
+   10346 us  100->503  00 00 00 05 04 00 00 00 00
+#   503 decoded: STUB_CREATED proxyID=0 stubID=0
+   10441 us  503->100  00 00 00 03 07 00 00
+#   100 decoded: PROXY_ALIVE stubID=0
+   10650 us  503->100  00 00 00 36 06 00 00 00 00 00 00 00 00 00 00 10 78 a0 7e 56 25 5a 43 09 8b de b1 e1 c7 3b c7 1c 00 00 01 f7 00 00 00 00 00 10 29 95 85 a3 5e 89 58 54 a7 16 da fd 54 af 2e 50
+#   100 decoded: CALL_METHOD stubID=0 methodID=0 argBytes=49
+   10788 us  100->503  00 00 00 19 03 00 64 00 00 78 a0 7e 56 25 5a 43 09 8b de b1 e1 c7 3b c7 1c 00 00 01 f7
+#   503 decoded: CREATE_STUB agentID=100 proxyID=0 instance=[78a07e56-255a-4309-8bde-b1e1c73bc71c:0x1f7:00000000-0000-0000-0000-000000000000]
+   10871 us  503->100  00 00 00 05 04 00 00 00 00
+#   100 decoded: STUB_CREATED proxyID=0 stubID=0
+   10908 us  100->503  00 00 00 03 07 00 00
+#   503 decoded: PROXY_ALIVE stubID=0
+   11056 us  503->100  00 00 00 38 06 00 00 00 01 00 00 00 00 00 00 10 be ff 9a 63 a8 c2 50 3f 89 09 dd 71 57 fd a6 dc 00 00 00 00 00 00 00 00 00 10 8c a4 ec c9 9c ce 56 25 93 41 1d 7f b0 c5 1c 2a 01 f7
+#   100 decoded: CALL_METHOD stubID=0 methodID=1 argBytes=51
+   11222 us  100->503  00 00 00 46 06 00 00 00 02 00 00 00 00 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 10 be ff 9a 63 a8 c2 50 3f 89 09 dd 71 57 fd a6 dc 00 00 00 00 00 00 00 00 00 10 8c a4 ec c9 9c ce 56 25 93 41 1d 7f b0 c5 1c 2a 01 90
+#   503 decoded: CALL_METHOD stubID=0 methodID=2 argBytes=65

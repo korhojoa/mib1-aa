@@ -1,0 +1,9 @@
+# case: msg-create-rrstub-keypanel
+# origin: vendor-produced (bytes written by vendor classes), decoded again by the vendor receiver
+# what: CREATE_RRSTUB agent 503, proxy 1, DSIKeyPanel handle 0, reply instance handle 0x81F70001, reply stub 0
+# vendor-decoded: CREATE_RRSTUB agentID=503 proxyID=1 instance=[beff9a63-a8c2-503f-8909-dd7157fda6dc:0x0:00000000-0000-0000-0000-000000000000] replyInstance=[5ff7918a-abb4-545e-9661-bdbeef142ed1:0x81f70001:00000000-0000-0000-0000-000000000000] replyStubID=0
+# bytes: 51
+00 00 00 2f 0c 01 f7 00 01 be ff 9a 63 a8 c2 50
+3f 89 09 dd 71 57 fd a6 dc 00 00 00 00 5f f7 91
+8a ab b4 54 5e 96 61 bd be ef 14 2e d1 81 f7 00
+01 00 00

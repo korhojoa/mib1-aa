@@ -1,0 +1,7 @@
+# case: ser-optint32-vararray
+# origin: vendor-produced (bytes written by vendor classes), round trip through the vendor deserializer
+# what: putOptionalInt32VarArray({1,2,3})
+# vendor-decoded: [1,2,3]
+# bytes: 17
+00 00 00 00 03 00 00 00 01 00 00 00 02 00 00 00
+03

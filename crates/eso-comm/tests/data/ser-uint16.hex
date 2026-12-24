@@ -1,0 +1,6 @@
+# case: ser-uint16
+# origin: vendor-produced (bytes written by vendor classes), round trip through the vendor deserializer
+# what: putUInt16(0xBEEF)
+# vendor-decoded: 48879
+# bytes: 2
+be ef

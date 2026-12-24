@@ -1,0 +1,73 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# github-release: attest and attach the GitHub-built ZIP
+name: Build the MHIG receiver ZIP
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  bundle:
+    if: github.server_url == 'https://github.com'
+    runs-on: ubuntu-latest
+    container:
+      image: ghcr.io/korhojoa/qnx650-compiler@sha256:85f95b995d4b5dc2c323a6842c29b5c08652f34cc2288f6cc745534f5b2ecc7a
+    timeout-minutes: 30
+    steps:
+      - name: Get the exact source commit
+        env:
+          REPOSITORY_URL: ${{ github.server_url }}/${{ github.repository }}.git
+          COMMIT_SHA: ${{ github.sha }}
+        run: |
+          set -eu
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          git init .
+          git fetch --no-tags --depth=1 "$REPOSITORY_URL" "$COMMIT_SHA"
+          git checkout --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "$COMMIT_SHA"
+      - name: Build and test on the host
+        run: |
+          bash scripts/prepare-ci-deps.sh
+          bash scripts/check-ci.sh
+      - name: Build the ARM receiver and MHIG ZIP
+        run: bash scripts/build-ci-release.sh
+      - name: Keep the CI-built ZIP
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: mib1-aa-mhig
+          path: build/release/mib1-aa-mhig.zip
+          if-no-files-found: error
+          retention-days: 7
+
+  release:
+    needs: bundle
+    if: startsWith(github.ref, 'refs/tags/v') && github.server_url == 'https://github.com'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+    steps:
+      - name: Get the ZIP from the build job
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: mib1-aa-mhig
+      - name: Attest the ZIP
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4
+        with:
+          subject-path: mib1-aa-mhig.zip
+      - name: Attach the ZIP to the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          gh release create "$TAG" mib1-aa-mhig.zip --verify-tag --title "$TAG" \
+            --notes "Read the README in the ZIP for installation and test status."

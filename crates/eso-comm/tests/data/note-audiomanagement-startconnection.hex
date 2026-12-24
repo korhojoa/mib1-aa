@@ -1,0 +1,7 @@
+# case: note-audiomanagement-startconnection
+# origin: vendor-framed + vendor-accepted (method id and argument list chosen by hand from the spec, serialized and framed by vendor classes, decoded by the vendor reply service)
+# what: DSIAudioManagementReply method 18 startConnection(240, 1), to reply stub 2
+# vendor-decoded: CALL_METHOD stub=2 method=18 -> startConnection(240, 1)
+# bytes: 17
+00 00 00 0d 06 00 02 00 12 00 00 00 f0 00 00 00
+01

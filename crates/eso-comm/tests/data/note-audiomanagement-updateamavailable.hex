@@ -1,0 +1,7 @@
+# case: note-audiomanagement-updateamavailable
+# origin: vendor-framed + vendor-accepted (method id and argument list chosen by hand from the spec, serialized and framed by vendor classes, decoded by the vendor reply service)
+# what: DSIAudioManagementReply method 20 updateAMAvailable(3, 1, 0x81), to reply stub 2
+# vendor-decoded: CALL_METHOD stub=2 method=20 -> updateAMAvailable(3, 1, 129)
+# bytes: 21
+00 00 00 11 06 00 02 00 14 00 00 00 03 00 00 00
+01 00 00 00 81

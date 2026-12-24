@@ -1,0 +1,6 @@
+# case: ser-float
+# origin: vendor-produced (bytes written by vendor classes), round trip through the vendor deserializer
+# what: putFloat(1.5)
+# vendor-decoded: 1.5
+# bytes: 4
+3f c0 00 00

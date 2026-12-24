@@ -1,0 +1,6 @@
+# case: ser-int16
+# origin: vendor-produced (bytes written by vendor classes), round trip through the vendor deserializer
+# what: putInt16(-2)
+# vendor-decoded: -2
+# bytes: 2
+ff fe

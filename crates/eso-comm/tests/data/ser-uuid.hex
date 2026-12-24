@@ -1,0 +1,6 @@
+# case: ser-uuid
+# origin: vendor-produced (bytes written by vendor classes), round trip through the vendor deserializer
+# what: ServiceUUID.serialize(DSIKeyPanel request UUID): 16 raw bytes
+# vendor-decoded: beff9a63-a8c2-503f-8909-dd7157fda6dc
+# bytes: 16
+be ff 9a 63 a8 c2 50 3f 89 09 dd 71 57 fd a6 dc

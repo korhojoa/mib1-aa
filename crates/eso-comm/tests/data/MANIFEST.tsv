@@ -1,0 +1,86 @@
+file	bytes	origin	what
+ser-bool-true.hex	1	vendor-produced (bytes written by vendor classes), round trip through the vendor deserializer	putBool(true)
+ser-bool-false.hex	1	vendor-produced (bytes written by vendor classes), round trip through the vendor deserializer	putBool(false)
+ser-int8.hex	1	vendor-produced (bytes written by vendor classes), round trip through the vendor deserializer	putInt8(-2)
+ser-uint8.hex	1	vendor-produced (bytes written by vendor classes), round trip through the vendor deserializer	putUInt8(200)
+ser-int16.hex	2	vendor-produced (bytes written by vendor classes), round trip through the vendor deserializer	putInt16(-2)
+ser-uint16.hex	2	vendor-produced (bytes written by vendor classes), round trip through the vendor deserializer	putUInt16(0xBEEF)
+ser-int32.hex	4	vendor-produced (bytes written by vendor classes), round trip through the vendor deserializer	putInt32(0x12345678)
+ser-int32-neg.hex	4	vendor-produced (bytes written by vendor classes), round trip through the vendor deserializer	putInt32(-2)
+ser-uint32.hex	4	vendor-produced (bytes written by vendor classes), round trip through the vendor deserializer	putUInt32(0xDEADBEEF)
+ser-int64.hex	8	vendor-produced (bytes written by vendor classes), round trip through the vendor deserializer	putInt64(0x0102030405060708)
+ser-float.hex	4	vendor-produced (bytes written by vendor classes), round trip through the vendor deserializer	putFloat(1.5)
+ser-double.hex	8	vendor-produced (bytes written by vendor classes), round trip through the vendor deserializer	putDouble(-2.25)
+ser-enum.hex	4	vendor-produced (bytes written by vendor classes), round trip through the vendor deserializer	putEnum(3)
+ser-string-ascii.hex	8	vendor-produced (bytes written by vendor classes), round trip through the vendor deserializer	putString("Hello")
+ser-string-nonascii.hex	6	vendor-produced (bytes written by vendor classes), round trip through the vendor deserializer	putString("A" + U+00E4), a with diaeresis, 2 UTF-8 bytes
+ser-optstring-present.hex	9	vendor-produced (bytes written by vendor classes), round trip through the vendor deserializer	putOptionalString("Hello")
+ser-optstring-empty.hex	4	vendor-produced (bytes written by vendor classes), round trip through the vendor deserializer	putOptionalString("")
+ser-optstring-null.hex	1	vendor-produced (bytes written by vendor classes), round trip through the vendor deserializer	putOptionalString(null)
+ser-int32-vararray.hex	16	vendor-produced (bytes written by vendor classes), round trip through the vendor deserializer	putInt32VarArray({1,2,3})
+ser-optint32-vararray.hex	17	vendor-produced (bytes written by vendor classes), round trip through the vendor deserializer	putOptionalInt32VarArray({1,2,3})
+ser-optint32-vararray-empty.hex	5	vendor-produced (bytes written by vendor classes), round trip through the vendor deserializer	putOptionalInt32VarArray({})
+ser-optint32-vararray-null.hex	1	vendor-produced (bytes written by vendor classes), round trip through the vendor deserializer	putOptionalInt32VarArray(null)
+ser-optstring-vararray.hex	17	vendor-produced (bytes written by vendor classes), round trip through the vendor deserializer	putOptionalStringVarArray({"a", null, "bc"})
+ser-uint8-vararray.hex	8	vendor-produced (bytes written by vendor classes), round trip through the vendor deserializer	putOptionalUInt8VarArray({1,2,255})
+ser-bool-vararray.hex	7	vendor-produced (bytes written by vendor classes), round trip through the vendor deserializer	putOptionalBoolVarArray({true,false})
+ser-struct-displaycontext.hex	18	vendor-produced (bytes written by vendor classes), round trip through the vendor deserializer	DisplayContextSerializer.putOptionalDisplayContext({id 17, [16, 56]})
+ser-struct-displaycontext-null.hex	1	vendor-produced (bytes written by vendor classes), round trip through the vendor deserializer	DisplayContextSerializer.putOptionalDisplayContext(null)
+ser-struct-displaycontext-vararray.hex	37	vendor-produced (bytes written by vendor classes), round trip through the vendor deserializer	DisplayContextSerializer.putOptionalDisplayContextVarArray({{17,[16,56]},{1,[16]}})
+ser-struct-broker-instanceid.hex	49	vendor-produced (bytes written by vendor classes), round trip through the vendor deserializer	InstanceIDSerializer.putOptionalInstanceID(DSIKeyPanel request instance, handle 0, with interface key)
+ser-uuid.hex	16	vendor-produced (bytes written by vendor classes), round trip through the vendor deserializer	ServiceUUID.serialize(DSIKeyPanel request UUID): 16 raw bytes
+msg-init.hex	10	vendor-produced (bytes written by vendor classes), decoded again by the vendor receiver	INIT from agent 503, protocol 5, epoch 0
+msg-announce-feature.hex	10	vendor-produced (bytes written by vendor classes), decoded again by the vendor receiver	ANNOUNCE_FEATURE from agent 100, serializer id 1 (BE), epoch 7
+msg-set-feature.hex	6	vendor-produced (bytes written by vendor classes), decoded again by the vendor receiver	SET_FEATURE 1
+msg-broker-ack.hex	47	vendor-produced (bytes written by vendor classes), decoded again by the vendor receiver	BROKER_ACK from broker 100: broker instance, assigned agent id 503, epoch 3
+msg-drop.hex	5	vendor-produced (bytes written by vendor classes), decoded again by the vendor receiver	DROP
+msg-exit.hex	5	vendor-produced (bytes written by vendor classes), decoded again by the vendor receiver	EXIT
+msg-create-stub-broker.hex	29	vendor-produced (bytes written by vendor classes), decoded again by the vendor receiver	CREATE_STUB agent 503, proxy 0, comm.broker.Broker handle 0
+msg-stub-created.hex	9	vendor-produced (bytes written by vendor classes), decoded again by the vendor receiver	STUB_CREATED proxy 0 -> stub 4
+msg-proxy-alive.hex	7	vendor-produced (bytes written by vendor classes), decoded again by the vendor receiver	PROXY_ALIVE stub 4
+msg-create-rrstub-keypanel.hex	51	vendor-produced (bytes written by vendor classes), decoded again by the vendor receiver	CREATE_RRSTUB agent 503, proxy 1, DSIKeyPanel handle 0, reply instance handle 0x81F70001, reply stub 0
+msg-rrstub-created.hex	11	vendor-produced (bytes written by vendor classes), decoded again by the vendor receiver	RRSTUB_CREATED proxy 1 -> stub 9, replyProxyID 1
+msg-stub-failed.hex	8	vendor-produced (bytes written by vendor classes), decoded again by the vendor receiver	STUB_FAILED proxy 1, error 8
+msg-destroy-stub.hex	7	vendor-produced (bytes written by vendor classes), decoded again by the vendor receiver	DESTROY_STUB stub 9
+call-broker-announce.hex	58	vendor-produced (bytes written by vendor classes) through the vendor proxy class, decoded by the vendor service class	Broker.announce(Agent instance of agent 503) to broker stub 4
+call-broker-lookupservice.hex	60	vendor-produced (bytes written by vendor classes) through the vendor proxy class, decoded by the vendor service class	Broker.lookupService(DSIKeyPanel instance 0, caller 503) to broker stub 4
+call-broker-registerservice.hex	60	vendor-produced (bytes written by vendor classes) through the vendor proxy class, decoded by the vendor service class	Broker.registerService(DSIKeyPanel instance 0, home agent 503) to broker stub 4
+call-broker-unregisterservice.hex	60	vendor-produced (bytes written by vendor classes) through the vendor proxy class, decoded by the vendor service class	Broker.unregisterService(DSIKeyPanel instance 0, home agent 503) to broker stub 4
+call-agent-serviceupdate.hex	74	vendor-produced (bytes written by vendor classes) through the vendor proxy class, decoded by the vendor service class	Agent.serviceUpdate([SERVICE_REGISTERED, DSIKeyPanel instance 0, home agent 400]) to agent stub 2, as a broker sends it
+call-agent-serviceupdate-notregistered.hex	74	vendor-produced (bytes written by vendor classes) through the vendor proxy class, decoded by the vendor service class	Agent.serviceUpdate([SERVICE_NOT_REGISTERED, reason 6, DSIKeyPanel instance 0]) to agent stub 2
+call-agent-agentupdate.hex	24	vendor-produced (bytes written by vendor classes) through the vendor proxy class, decoded by the vendor service class	Agent.agentUpdate([{400,2},{103,1}]) to agent stub 2
+call-keypanel-setnotification-all.hex	9	vendor-produced (bytes written by vendor classes) through the vendor's generated proxy class	DSIKeyPanel.setNotification() to stub 9
+call-keypanel-setnotification-one.hex	13	vendor-produced (bytes written by vendor classes) through the vendor's generated proxy class	DSIKeyPanel.setNotification(1) to stub 9
+call-keypanel-setnotification-array.hex	26	vendor-produced (bytes written by vendor classes) through the vendor's generated proxy class	DSIKeyPanel.setNotification({1 KEY, 2 ENCODER, 13 GESTURE}) to stub 9
+call-keypanel-clearnotification-array.hex	26	vendor-produced (bytes written by vendor classes) through the vendor's generated proxy class	DSIKeyPanel.clearNotification({1,2,13}) to stub 9
+call-keypanel-clearnotification-all.hex	9	vendor-produced (bytes written by vendor classes) through the vendor's generated proxy class	DSIKeyPanel.clearNotification() to stub 9
+call-keypanel-setrecognizerlanguage.hex	22	vendor-produced (bytes written by vendor classes) through the vendor's generated proxy class	DSIKeyPanel.setRecognizerLanguage(1, "de_DE") to stub 9 (int32 + optional string)
+call-displaymanagement-declarecontexts.hex	32	vendor-produced (bytes written by vendor classes) through the vendor's generated proxy class	DSIDisplayManagement.declareContexts({{id 17, displayables [16, 56]}}) to stub 3
+call-displaymanagement-switchcontext.hex	21	vendor-produced (bytes written by vendor classes) through the vendor's generated proxy class	DSIDisplayManagement.switchContext(17, 0, 1) to stub 3
+call-displaymanagement-setopacity.hex	21	vendor-produced (bytes written by vendor classes) through the vendor's generated proxy class	DSIDisplayManagement.setOpacity(56, 0, 255) to stub 3
+call-displaymanagement-setposition.hex	25	vendor-produced (bytes written by vendor classes) through the vendor's generated proxy class	DSIDisplayManagement.setPosition(56, 0, 0, 0) to stub 3
+call-displaymanagement-getextents.hex	13	vendor-produced (bytes written by vendor classes) through the vendor's generated proxy class	DSIDisplayManagement.getExtents(56) to stub 3
+call-displaymanagement-lockdisplay.hex	13	vendor-produced (bytes written by vendor classes) through the vendor's generated proxy class	DSIDisplayManagement.lockDisplay(0) to stub 3
+call-displaymanagement-unlockdisplay.hex	13	vendor-produced (bytes written by vendor classes) through the vendor's generated proxy class	DSIDisplayManagement.unlockDisplay(0) to stub 3
+call-displaymanagement-setnotification-array.hex	18	vendor-produced (bytes written by vendor classes) through the vendor's generated proxy class	DSIDisplayManagement.setNotification({1}) to stub 3
+call-audiomanagement-requestconnection.hex	21	vendor-produced (bytes written by vendor classes) through the vendor's generated proxy class	DSIAudioManagement.requestConnection(connection 240, terminal 1, group 0) to stub 6
+call-audiomanagement-setvolumelock.hex	18	vendor-produced (bytes written by vendor classes) through the vendor's generated proxy class	DSIAudioManagement.setVolumelock(connection 240, terminal 1, true) to stub 6
+call-audiomanagement-fadetoconnection.hex	17	vendor-produced (bytes written by vendor classes) through the vendor's generated proxy class	DSIAudioManagement.fadeToConnection(connection 240, terminal 1) to stub 6
+call-audiomanagement-releaseconnection.hex	17	vendor-produced (bytes written by vendor classes) through the vendor's generated proxy class	DSIAudioManagement.releaseConnection(connection 240, terminal 1) to stub 6
+call-audiomanagement-setnotification-all.hex	9	vendor-produced (bytes written by vendor classes) through the vendor's generated proxy class	DSIAudioManagement.setNotification() to stub 6
+note-keypanel-updategesture.hex	41	vendor-framed + vendor-accepted (method id and argument list chosen by hand from the spec, serialized and framed by vendor classes, decoded by the vendor reply service)	DSIKeyPanelReply method 20 updateGesture(keyboardID 13, gestureId 4 PRESS, x 400, y 240, par1 5, par2 6, par3 7, validFlag 1), to reply stub 0
+note-keypanel-updategesture-release.hex	41	vendor-framed + vendor-accepted (method id and argument list chosen by hand from the spec, serialized and framed by vendor classes, decoded by the vendor reply service)	DSIKeyPanelReply method 20 updateGesture(13, gestureId 3 RELEASE, 400, 240, 0, 0, 0, 1)
+note-keypanel-updategesture-confirm.hex	41	vendor-framed + vendor-accepted (method id and argument list chosen by hand from the spec, serialized and framed by vendor classes, decoded by the vendor reply service)	DSIKeyPanelReply method 20 updateGesture with validFlag 0x81 (confirmation bit set)
+note-keypanel-updatekey.hex	25	vendor-framed + vendor-accepted (method id and argument list chosen by hand from the spec, serialized and framed by vendor classes, decoded by the vendor reply service)	DSIKeyPanelReply method 21 updateKey(keyboardID 1, keyID 78 MENU, keyState 1 PRESSED, validFlag 1)
+note-keypanel-updateencoder.hex	25	vendor-framed + vendor-accepted (method id and argument list chosen by hand from the spec, serialized and framed by vendor classes, decoded by the vendor reply service)	DSIKeyPanelReply method 19 updateEncoder(keyboardID 1, keyID 16, incrementCount -3, validFlag 1)
+note-keypanel-asyncexception.hex	32	vendor-framed + vendor-accepted (method id and argument list chosen by hand from the spec, serialized and framed by vendor classes, decoded by the vendor reply service)	DSIKeyPanelReply method 0 asyncException(int32, optional string, int32), to reply stub 0
+note-displaymanagement-activecontext.hex	21	vendor-framed + vendor-accepted (method id and argument list chosen by hand from the spec, serialized and framed by vendor classes, decoded by the vendor reply service)	DSIDisplayManagementReply method 30 activeContext(17, 0, 1), to reply stub 1
+note-displaymanagement-getextents.hex	21	vendor-framed + vendor-accepted (method id and argument list chosen by hand from the spec, serialized and framed by vendor classes, decoded by the vendor reply service)	DSIDisplayManagementReply method 39 getExtents(56, 800, 480), to reply stub 1
+note-displaymanagement-lockdisplayresult.hex	13	vendor-framed + vendor-accepted (method id and argument list chosen by hand from the spec, serialized and framed by vendor classes, decoded by the vendor reply service)	DSIDisplayManagementReply method 41 lockDisplayResult(0), to reply stub 1
+note-displaymanagement-unlockdisplayresult.hex	13	vendor-framed + vendor-accepted (method id and argument list chosen by hand from the spec, serialized and framed by vendor classes, decoded by the vendor reply service)	DSIDisplayManagementReply method 43 unlockDisplayResult(0), to reply stub 1
+note-audiomanagement-updateamavailable.hex	21	vendor-framed + vendor-accepted (method id and argument list chosen by hand from the spec, serialized and framed by vendor classes, decoded by the vendor reply service)	DSIAudioManagementReply method 20 updateAMAvailable(3, 1, 0x81), to reply stub 2
+note-audiomanagement-startconnection.hex	17	vendor-framed + vendor-accepted (method id and argument list chosen by hand from the spec, serialized and framed by vendor classes, decoded by the vendor reply service)	DSIAudioManagementReply method 18 startConnection(240, 1), to reply stub 2
+note-audiomanagement-fadedin.hex	17	vendor-framed + vendor-accepted (method id and argument list chosen by hand from the spec, serialized and framed by vendor classes, decoded by the vendor reply service)	DSIAudioManagementReply method 6 fadedIn(240, 1), to reply stub 2
+note-audiomanagement-errorconnection.hex	21	vendor-framed + vendor-accepted (method id and argument list chosen by hand from the spec, serialized and framed by vendor classes, decoded by the vendor reply service)	DSIAudioManagementReply method 4 errorConnection(240, 1, 5), to reply stub 2
+note-audiomanagement-stopconnection.hex	17	vendor-framed + vendor-accepted (method id and argument list chosen by hand from the spec, serialized and framed by vendor classes, decoded by the vendor reply service)	DSIAudioManagementReply method 19 stopConnection(240, 1), to reply stub 2
+transcript-broker-link.txt	-	vendor-produced on both ends (handshake run by vendor code; later step order scripted from the spec)	broker link: handshake with BROKER_ACK, stub for Broker, announce, broker attaches to Agent instance, lookupService, serviceUpdate

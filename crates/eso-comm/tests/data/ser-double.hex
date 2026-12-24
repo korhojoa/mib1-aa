@@ -1,0 +1,6 @@
+# case: ser-double
+# origin: vendor-produced (bytes written by vendor classes), round trip through the vendor deserializer
+# what: putDouble(-2.25)
+# vendor-decoded: -2.25
+# bytes: 8
+c0 02 00 00 00 00 00 00

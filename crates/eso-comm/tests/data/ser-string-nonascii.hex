@@ -1,0 +1,6 @@
+# case: ser-string-nonascii
+# origin: vendor-produced (bytes written by vendor classes), round trip through the vendor deserializer
+# what: putString("A" + U+00E4), a with diaeresis, 2 UTF-8 bytes
+# vendor-decoded: length=2 codepoints=65,228
+# bytes: 6
+00 00 03 41 c3 a4

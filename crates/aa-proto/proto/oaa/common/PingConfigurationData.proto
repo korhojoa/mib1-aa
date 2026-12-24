@@ -1,0 +1,25 @@
+// Android Auto Protocol Buffer Definitions
+// https://github.com/mrmees/open-android-auto
+// SPDX-License-Identifier: GPL-3.0-or-later
+
+/*
+ * PingConfiguration - connection keepalive parameters.
+ *
+ * Sub-message of ConnectionConfiguration field 1.
+ * Four fields, matching the captured working DHU SDR
+ * (connection_configuration.ping_configuration) decoded 2026-10-04 via the
+ * aa-proxy-rs ground-truth proto: timeout_ms=3000, interval_ms=1000,
+ * high_latency_threshold_ms=200, tracked_ping_count=5.
+ */
+
+syntax="proto3";
+
+package oaa.proto.data;
+
+// confidence: gold [working_capture, aa-proxy-rs]
+message PingConfiguration {
+    optional uint32 timeout_ms = 1;
+    optional uint32 interval_ms = 2;
+    optional uint32 high_latency_threshold_ms = 3;
+    optional uint32 tracked_ping_count = 4;
+}

@@ -1,0 +1,6 @@
+# case: msg-rrstub-created
+# origin: vendor-produced (bytes written by vendor classes), decoded again by the vendor receiver
+# what: RRSTUB_CREATED proxy 1 -> stub 9, replyProxyID 1
+# vendor-decoded: RRSTUB_CREATED proxyID=1 stubID=9 replyProxyID=1
+# bytes: 11
+00 00 00 07 0d 00 01 00 09 00 01

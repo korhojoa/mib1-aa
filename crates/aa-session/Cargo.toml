@@ -1,0 +1,23 @@
+[package]
+name = "aa-session"
+version = "0.2.0+3"
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "Android Auto head-unit session: the version/SSL/auth/service-discovery handshake over a framed transport."
+
+
+[dependencies]
+aa-frame = { path = "../aa-frame" }
+aa-transport = { path = "../aa-transport" }
+aa-control = { path = "../aa-control" }
+aa-tls = { path = "../aa-tls" }
+aa-proto = { path = "../aa-proto" }
+prost = "0.13"
+aa-wire-patch = { path = "../../deps/gal-extender/public/crates/aa-wire-patch" }
+
+[target.'cfg(target_os = "nto")'.dependencies]
+qnx-slog = { path = "../../deps/Raspberry-QNX/third_party/qnx650-crates/qnx-slog", features = ["static-slogf"] }
+
+[lints]
+workspace = true

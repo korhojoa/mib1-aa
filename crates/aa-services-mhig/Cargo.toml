@@ -1,0 +1,14 @@
+[package]
+name = "aa-services-mhig"
+version = "0.1.2"
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "The first-gen MIB High unit's own services for the receiver: touch, keys and rotary from the key panel into the Android Auto input queue, and the display-context switch that shows the receiver's window."
+
+[dependencies]
+aa-session = { path = "../aa-session" }
+eso-comm = { path = "../eso-comm" }
+
+[lints]
+workspace = true

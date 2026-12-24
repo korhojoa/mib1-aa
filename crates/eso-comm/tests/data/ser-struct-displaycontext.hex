@@ -1,0 +1,7 @@
+# case: ser-struct-displaycontext
+# origin: vendor-produced (bytes written by vendor classes), round trip through the vendor deserializer
+# what: DisplayContextSerializer.putOptionalDisplayContext({id 17, [16, 56]})
+# vendor-decoded: {id=17,displayableList=[16,56]}
+# bytes: 18
+00 00 00 00 11 00 00 00 00 02 00 00 00 10 00 00
+00 38

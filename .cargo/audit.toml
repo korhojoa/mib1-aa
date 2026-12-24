@@ -1,0 +1,4 @@
+[advisories]
+# No patched release; the unit uses RSA only to sign TLS handshakes, never for decryption or key exchange.
+# Optional ring stays in Cargo.lock via weak-feature resolution; no selected build compiles it (cargo#13078).
+ignore = ["RUSTSEC-2023-0071"]

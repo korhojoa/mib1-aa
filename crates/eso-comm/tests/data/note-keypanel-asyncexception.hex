@@ -1,0 +1,7 @@
+# case: note-keypanel-asyncexception
+# origin: vendor-framed + vendor-accepted (method id and argument list chosen by hand from the spec, serialized and framed by vendor classes, decoded by the vendor reply service)
+# what: DSIKeyPanelReply method 0 asyncException(int32, optional string, int32), to reply stub 0
+# vendor-decoded: CALL_METHOD stub=0 method=0 -> asyncException(4, "bad request", 12)
+# bytes: 32
+00 00 00 1c 06 00 00 00 00 00 00 00 04 00 00 00
+0b 62 61 64 20 72 65 71 75 65 73 74 00 00 00 0c

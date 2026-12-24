@@ -1,0 +1,6 @@
+# case: ser-uint8-vararray
+# origin: vendor-produced (bytes written by vendor classes), round trip through the vendor deserializer
+# what: putOptionalUInt8VarArray({1,2,255})
+# vendor-decoded: [1,2,255]
+# bytes: 8
+00 00 00 00 03 01 02 ff

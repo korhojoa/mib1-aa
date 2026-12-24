@@ -1,0 +1,9 @@
+# case: call-broker-announce
+# origin: vendor-produced (bytes written by vendor classes) through the vendor proxy class, decoded by the vendor service class
+# what: Broker.announce(Agent instance of agent 503) to broker stub 4
+# vendor-decoded: CALL_METHOD stub=4 method=0 -> announce([78a07e56-255a-4309-8bde-b1e1c73bc71c:0x1f7:299585a3-5e89-5854-a716-dafd54af2e50])
+# bytes: 58
+00 00 00 36 06 00 04 00 00 00 00 00 00 00 00 10
+78 a0 7e 56 25 5a 43 09 8b de b1 e1 c7 3b c7 1c
+00 00 01 f7 00 00 00 00 00 10 29 95 85 a3 5e 89
+58 54 a7 16 da fd 54 af 2e 50

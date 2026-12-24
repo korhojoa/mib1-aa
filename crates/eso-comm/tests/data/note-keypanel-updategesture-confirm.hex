@@ -1,0 +1,8 @@
+# case: note-keypanel-updategesture-confirm
+# origin: vendor-framed + vendor-accepted (method id and argument list chosen by hand from the spec, serialized and framed by vendor classes, decoded by the vendor reply service)
+# what: DSIKeyPanelReply method 20 updateGesture with validFlag 0x81 (confirmation bit set)
+# vendor-decoded: CALL_METHOD stub=0 method=20 -> updateGesture(13, 0, 0, 0, 0, 0, 0, 129)
+# bytes: 41
+00 00 00 25 06 00 00 00 14 00 00 00 0d 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 81

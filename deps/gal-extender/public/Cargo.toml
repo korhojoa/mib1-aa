@@ -1,0 +1,29 @@
+# SPDX-License-Identifier: GPL-3.0-only
+[workspace]
+resolver = "2"
+members = [
+    "crates/aa-wire-patch",
+    "crates/protobuf-wire",
+]
+# Dependencies retain their independent repository workspaces.
+exclude = ["third_party/mib2-shared-crates", "third_party/qnx650-crates"]
+
+# The injected loader contains panics at its native call boundaries.
+[profile.release]
+opt-level = 2
+panic = "unwind"
+codegen-units = 1
+debug = false
+
+[profile.dev]
+panic = "unwind"
+
+# Keep the standalone program's original compiler defaults.
+[profile.publisher]
+inherits = "dev"
+opt-level = 2
+debug = false
+debug-assertions = false
+overflow-checks = false
+incremental = false
+strip = true

@@ -1,0 +1,6 @@
+# case: note-displaymanagement-lockdisplayresult
+# origin: vendor-framed + vendor-accepted (method id and argument list chosen by hand from the spec, serialized and framed by vendor classes, decoded by the vendor reply service)
+# what: DSIDisplayManagementReply method 41 lockDisplayResult(0), to reply stub 1
+# vendor-decoded: CALL_METHOD stub=1 method=41 -> lockDisplayResult(0)
+# bytes: 13
+00 00 00 09 06 00 01 00 29 00 00 00 00

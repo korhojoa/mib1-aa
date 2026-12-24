@@ -1,0 +1,10 @@
+# case: call-agent-serviceupdate-notregistered
+# origin: vendor-produced (bytes written by vendor classes) through the vendor proxy class, decoded by the vendor service class
+# what: Agent.serviceUpdate([SERVICE_NOT_REGISTERED, reason 6, DSIKeyPanel instance 0]) to agent stub 2
+# vendor-decoded: CALL_METHOD stub=2 method=2 -> serviceUpdate([{action=2,reason=6,svc_id=[beff9a63-a8c2-503f-8909-dd7157fda6dc:0x0:8ca4ecc9-9cce-5625-9341-1d7fb0c51c2a],home_agent_id=0}])
+# bytes: 74
+00 00 00 46 06 00 02 00 02 00 00 00 00 01 00 00
+00 00 02 00 00 00 06 00 00 00 00 00 00 10 be ff
+9a 63 a8 c2 50 3f 89 09 dd 71 57 fd a6 dc 00 00
+00 00 00 00 00 00 00 10 8c a4 ec c9 9c ce 56 25
+93 41 1d 7f b0 c5 1c 2a 00 00

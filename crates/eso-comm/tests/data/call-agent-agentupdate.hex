@@ -1,0 +1,7 @@
+# case: call-agent-agentupdate
+# origin: vendor-produced (bytes written by vendor classes) through the vendor proxy class, decoded by the vendor service class
+# what: Agent.agentUpdate([{400,2},{103,1}]) to agent stub 2
+# vendor-decoded: CALL_METHOD stub=2 method=0 -> agentUpdate([{agent_id=400,agent_epoch=2},{agent_id=103,agent_epoch=1}])
+# bytes: 24
+00 00 00 14 06 00 02 00 00 00 00 00 00 02 00 01
+90 00 02 00 00 67 00 01

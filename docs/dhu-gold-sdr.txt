@@ -1,0 +1,150 @@
+services {
+  id: 1
+  sensor_source_service {
+    sensors {
+      sensor_type: SENSOR_LOCATION
+    }
+    sensors {
+      sensor_type: SENSOR_NIGHT_MODE
+    }
+    sensors {
+      sensor_type: SENSOR_DRIVING_STATUS_DATA
+    }
+    location_characterization: 256
+    supported_fuel_types: FUEL_TYPE_UNLEADED
+  }
+}
+services {
+  id: 2
+  media_sink_service {
+    video_configs {
+      codec_resolution: VIDEO_800x480
+      frame_rate: VIDEO_FPS_60
+      width_margin: 0
+      height_margin: 0
+      density: 130
+      decoder_additional_depth: 0
+      viewing_distance: 500
+      pixel_aspect_ratio_e4: 10000
+      real_density: 160
+      video_codec_type: MEDIA_CODEC_VIDEO_H264_BP
+      ui_config {
+        margins {
+          top: 0
+          bottom: 0
+          left: 0
+          right: 0
+        }
+        content_insets {
+        }
+        stable_content_insets {
+        }
+        ui_theme: UI_THEME_AUTOMATIC
+      }
+    }
+    display_id: 0
+    display_type: DISPLAY_TYPE_MAIN
+  }
+}
+services {
+  id: 3
+  input_source_service {
+    keycodes_supported: 3
+    keycodes_supported: 4
+    keycodes_supported: 5
+    keycodes_supported: 6
+    keycodes_supported: 84
+    keycodes_supported: 85
+    keycodes_supported: 87
+    keycodes_supported: 88
+    keycodes_supported: 126
+    keycodes_supported: 127
+    keycodes_supported: 65537
+    keycodes_supported: 65538
+    keycodes_supported: 65540
+    touchscreen {
+      width: 800
+      height: 480
+      type: RESISTIVE
+      is_secondary: false
+    }
+    display_id: 0
+  }
+}
+services {
+  id: 4
+  media_sink_service {
+    available_type: MEDIA_CODEC_AUDIO_PCM
+    audio_type: AUDIO_STREAM_GUIDANCE
+    audio_configs {
+      sampling_rate: 16000
+      number_of_bits: 16
+      number_of_channels: 1
+    }
+    audio_configs {
+      sampling_rate: 48000
+      number_of_bits: 16
+      number_of_channels: 1
+    }
+  }
+}
+services {
+  id: 5
+  media_sink_service {
+    available_type: MEDIA_CODEC_AUDIO_PCM
+    audio_type: AUDIO_STREAM_MEDIA
+    audio_configs {
+      sampling_rate: 48000
+      number_of_bits: 16
+      number_of_channels: 2
+    }
+  }
+}
+services {
+  id: 6
+  vendor_extension_service {
+    service_name: "com.example.android.projection.protocol.EchoVendorExtension"
+    package_white_list: "com.example.echovendor"
+  }
+}
+services {
+  id: 7
+  media_source_service {
+    available_type: MEDIA_CODEC_AUDIO_PCM
+    audio_config {
+      sampling_rate: 16000
+      number_of_bits: 16
+      number_of_channels: 1
+    }
+  }
+}
+make: "Google"
+model: "Desktop Head Unit"
+year: "2015"
+vehicle_id: "0582521f-87ac-40ed-8a99-9659ba2eb7f3"
+driver_position: DRIVER_POSITION_LEFT
+head_unit_make: "Google"
+head_unit_model: "Desktop Head Unit"
+head_unit_software_build: "2022-12-15-495552137"
+head_unit_software_version: "2.1-linux"
+session_configuration: 0
+display_name: ""
+probe_for_support: false
+connection_configuration {
+  ping_configuration {
+    timeout_ms: 3000
+    interval_ms: 1000
+    high_latency_threshold_ms: 200
+    tracked_ping_count: 5
+  }
+}
+headunit_info {
+  make: "Google"
+  model: "Desktop Head Unit"
+  year: "2015"
+  vehicle_id: "0582521f-87ac-40ed-8a99-9659ba2eb7f3"
+  head_unit_make: "Google"
+  head_unit_model: "Desktop Head Unit"
+  head_unit_software_build: "2022-12-15-495552137"
+  head_unit_software_version: "2.1-linux"
+}

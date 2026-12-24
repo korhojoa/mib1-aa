@@ -1,0 +1,7 @@
+# case: note-keypanel-updateencoder
+# origin: vendor-framed + vendor-accepted (method id and argument list chosen by hand from the spec, serialized and framed by vendor classes, decoded by the vendor reply service)
+# what: DSIKeyPanelReply method 19 updateEncoder(keyboardID 1, keyID 16, incrementCount -3, validFlag 1)
+# vendor-decoded: CALL_METHOD stub=0 method=19 -> updateEncoder(1, 16, -3, 1)
+# bytes: 25
+00 00 00 15 06 00 00 00 13 00 00 00 01 00 00 00
+10 ff ff ff fd 00 00 00 01

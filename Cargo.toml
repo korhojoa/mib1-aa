@@ -1,0 +1,28 @@
+[workspace]
+resolver = "2"
+exclude = ["deps"]
+members = [
+    "crates/aa-frame",
+    "crates/aa-control",
+    "crates/aa-transport",
+    "crates/aa-proto",
+    "crates/aa-tls",
+    "crates/aa-session",
+    "crates/aa-usb",
+    "crates/aa-video",
+    "crates/aa-video-ffmpeg",
+    "crates/aa-video-omx",
+    "crates/aa-display-mhig",
+    "crates/aa-audio-mhig",
+    "crates/eso-comm",
+    "crates/aa-services-mhig",
+    "crates/mib1-aa",
+]
+
+[workspace.package]
+edition = "2021"
+license = "GPL-3.0-or-later"
+repository = "https://github.com/korhojoa/mib1-aa"
+
+[workspace.lints.clippy]
+pedantic = { level = "warn", priority = -1 }

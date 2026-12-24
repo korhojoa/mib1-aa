@@ -1,0 +1,7 @@
+# case: call-keypanel-setnotification-array
+# origin: vendor-produced (bytes written by vendor classes) through the vendor's generated proxy class
+# what: DSIKeyPanel.setNotification({1 KEY, 2 ENCODER, 13 GESTURE}) to stub 9
+# vendor-decoded: CALL_METHOD stubID=9 methodID=12 args=00 00 00 00 03 00 00 00 01 00 00 00 02 00 00 00 0d
+# bytes: 26
+00 00 00 16 06 00 09 00 0c 00 00 00 00 03 00 00
+00 01 00 00 00 02 00 00 00 0d

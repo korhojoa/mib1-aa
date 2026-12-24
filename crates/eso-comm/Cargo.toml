@@ -1,0 +1,18 @@
+[package]
+name = "eso-comm"
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "Client side of the e.solutions comm / DSI inter-process protocol (framework 5.7.4) of the first-generation MIB High unit: serializer, frames and messages, one link per peer agent, broker lookup, and typed key-panel, display-management and audio-management clients."
+
+# std only: the QNX build is offline with vendored crates, and this protocol
+# needs nothing beyond byte streams, threads and channels.
+[dependencies]
+
+[[bin]]
+name = "eso-comm-probe"
+path = "src/bin/eso-comm-probe.rs"
+
+[lints]
+workspace = true

@@ -1,0 +1,7 @@
+# case: call-keypanel-setrecognizerlanguage
+# origin: vendor-produced (bytes written by vendor classes) through the vendor's generated proxy class
+# what: DSIKeyPanel.setRecognizerLanguage(1, "de_DE") to stub 9 (int32 + optional string)
+# vendor-decoded: CALL_METHOD stubID=9 methodID=14 args=00 00 00 01 00 00 00 05 64 65 5f 44 45
+# bytes: 22
+00 00 00 12 06 00 09 00 0e 00 00 00 01 00 00 00
+05 64 65 5f 44 45

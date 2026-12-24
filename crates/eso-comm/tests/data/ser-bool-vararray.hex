@@ -1,0 +1,6 @@
+# case: ser-bool-vararray
+# origin: vendor-produced (bytes written by vendor classes), round trip through the vendor deserializer
+# what: putOptionalBoolVarArray({true,false})
+# vendor-decoded: [true,false]
+# bytes: 7
+00 00 00 00 02 ff 00

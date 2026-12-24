@@ -1,0 +1,7 @@
+# case: call-keypanel-clearnotification-array
+# origin: vendor-produced (bytes written by vendor classes) through the vendor's generated proxy class
+# what: DSIKeyPanel.clearNotification({1,2,13}) to stub 9
+# vendor-decoded: CALL_METHOD stubID=9 methodID=2 args=00 00 00 00 03 00 00 00 01 00 00 00 02 00 00 00 0d
+# bytes: 26
+00 00 00 16 06 00 09 00 02 00 00 00 00 03 00 00
+00 01 00 00 00 02 00 00 00 0d

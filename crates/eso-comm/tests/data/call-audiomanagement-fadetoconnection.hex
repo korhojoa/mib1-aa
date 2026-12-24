@@ -1,0 +1,7 @@
+# case: call-audiomanagement-fadetoconnection
+# origin: vendor-produced (bytes written by vendor classes) through the vendor's generated proxy class
+# what: DSIAudioManagement.fadeToConnection(connection 240, terminal 1) to stub 6
+# vendor-decoded: CALL_METHOD stubID=6 methodID=5 args=00 00 00 f0 00 00 00 01
+# bytes: 17
+00 00 00 0d 06 00 06 00 05 00 00 00 f0 00 00 00
+01

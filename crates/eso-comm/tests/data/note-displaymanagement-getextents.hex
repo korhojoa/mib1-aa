@@ -1,0 +1,7 @@
+# case: note-displaymanagement-getextents
+# origin: vendor-framed + vendor-accepted (method id and argument list chosen by hand from the spec, serialized and framed by vendor classes, decoded by the vendor reply service)
+# what: DSIDisplayManagementReply method 39 getExtents(56, 800, 480), to reply stub 1
+# vendor-decoded: CALL_METHOD stub=1 method=39 -> getExtents(56, 800, 480)
+# bytes: 21
+00 00 00 11 06 00 01 00 27 00 00 00 38 00 00 03
+20 00 00 01 e0

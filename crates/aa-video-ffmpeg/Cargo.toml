@@ -1,0 +1,17 @@
+[package]
+name = "aa-video-ffmpeg"
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "Software H.264 decode of the Android Auto video channel with libavcodec: access units in, YUV 4:2:0 frames out."
+build = "build.rs"
+
+[dependencies]
+aa-video = { path = "../aa-video" }
+
+[dev-dependencies]
+aa-session = { path = "../aa-session" }
+
+[lints]
+workspace = true

@@ -1,0 +1,6 @@
+# case: ser-int64
+# origin: vendor-produced (bytes written by vendor classes), round trip through the vendor deserializer
+# what: putInt64(0x0102030405060708)
+# vendor-decoded: 72623859790382856
+# bytes: 8
+01 02 03 04 05 06 07 08

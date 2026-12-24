@@ -1,0 +1,18 @@
+# Files of src/ that the MHIG core compiles unchanged: the same file serves both
+# units. One path per line, relative to src/. build.sh copies each file to its
+# package path in the MHIG core jar and refuses a path that units/mhig/src/core
+# also provides. Only files that reference no HMI class absent on the MHIG belong
+# here (EventClock uses de.vw.mib.widgets.internal.ServiceManager.timerManager,
+# which the MHIG HMI has).
+core/org/korho/lsdextender/CommandHandler.java
+core/org/korho/lsdextender/Config.java
+core/org/korho/lsdextender/EventClock.java
+core/org/korho/lsdextender/NativeAppSession.java
+core/org/korho/lsdextender/NativeApps.java
+core/org/korho/lsdextender/NativeInputTrace.java
+core/org/korho/lsdextender/Publisher.java
+core/org/korho/lsdextender/ReadinessWait.java
+core/org/korho/lsdextender/Slog.java
+core/org/korho/lsdextender/Spawn.java
+core/org/korho/lsdextender/StartupFiles.java
+core/org/korho/lsdextender/UpdaterFiles.java

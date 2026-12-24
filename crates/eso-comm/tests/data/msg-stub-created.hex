@@ -1,0 +1,6 @@
+# case: msg-stub-created
+# origin: vendor-produced (bytes written by vendor classes), decoded again by the vendor receiver
+# what: STUB_CREATED proxy 0 -> stub 4
+# vendor-decoded: STUB_CREATED proxyID=0 stubID=4
+# bytes: 9
+00 00 00 05 04 00 00 00 04

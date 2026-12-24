@@ -1,0 +1,6 @@
+# case: msg-init
+# origin: vendor-produced (bytes written by vendor classes), decoded again by the vendor receiver
+# what: INIT from agent 503, protocol 5, epoch 0
+# vendor-decoded: INIT rev=5 agentID=503 agentEpoch=0
+# bytes: 10
+00 00 00 06 00 05 01 f7 00 00

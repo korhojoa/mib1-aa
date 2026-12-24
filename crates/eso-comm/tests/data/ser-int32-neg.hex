@@ -1,0 +1,6 @@
+# case: ser-int32-neg
+# origin: vendor-produced (bytes written by vendor classes), round trip through the vendor deserializer
+# what: putInt32(-2)
+# vendor-decoded: -2
+# bytes: 4
+ff ff ff fe

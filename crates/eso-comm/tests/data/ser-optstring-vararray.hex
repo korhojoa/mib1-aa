@@ -1,0 +1,7 @@
+# case: ser-optstring-vararray
+# origin: vendor-produced (bytes written by vendor classes), round trip through the vendor deserializer
+# what: putOptionalStringVarArray({"a", null, "bc"})
+# vendor-decoded: ["a",null,"bc"]
+# bytes: 17
+00 00 00 00 03 00 00 00 01 61 ff 00 00 00 02 62
+63

@@ -1,0 +1,24 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (C) 2024-2026 Open Android Auto contributors
+//
+// VideoConfiguration.ui_config (field 11) as a real head unit sends it, from a
+// captured working aa-proxy-rs session: margins + content/stable insets + ui
+// theme. A phone needs this layout block to project; without it the video
+// service is advertised but the phone opens no channels.
+syntax = "proto2";
+
+package oaa.proto.data;
+
+message Insets {
+    optional uint32 top = 1;
+    optional uint32 bottom = 2;
+    optional uint32 left = 3;
+    optional uint32 right = 4;
+}
+
+message UiConfig {
+    optional Insets margins = 1;
+    optional Insets content_insets = 2;
+    optional Insets stable_content_insets = 3;
+    optional uint32 ui_theme = 4; // 0 = UI_THEME_AUTOMATIC
+}

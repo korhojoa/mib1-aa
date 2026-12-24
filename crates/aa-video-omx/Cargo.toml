@@ -1,0 +1,18 @@
+[package]
+name = "aa-video-omx"
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "Hardware H.264 decode on the first-generation MIB High unit: a client of the unit's OpenMAX IL core (libnvomx.so, opened at run time) that implements aa_video::H264Decode."
+
+[dependencies]
+aa-session = { path = "../aa-session" }
+aa-video = { path = "../aa-video" }
+
+[dev-dependencies]
+# The stand-in OpenMAX core of the tests decodes for real with libavcodec.
+aa-video-ffmpeg = { path = "../aa-video-ffmpeg" }
+
+[lints]
+workspace = true

@@ -1,0 +1,6 @@
+# case: msg-destroy-stub
+# origin: vendor-produced (bytes written by vendor classes), decoded again by the vendor receiver
+# what: DESTROY_STUB stub 9
+# vendor-decoded: DESTROY_STUB stubID=9
+# bytes: 7
+00 00 00 03 05 00 09
